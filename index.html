@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dark Mofo">
+<meta name="theme-color" content="#0c0c0e">
+<title>Dark Mofo 2026</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pitch: #0c0c0e;
+  --void: #1a1a20;
+  --surface: #252530;
+  --rim: rgba(242,237,232,0.07);
+  --rim2: rgba(242,237,232,0.13);
+  --ember: #e8320a;
+  --ember-dim: rgba(232,50,10,0.18);
+  --ember-line: rgba(232,50,10,0.35);
+  --bone: #f2ede8;
+  --ash: #7a7580;
+  --ash2: #3e3d45;
+  --warn: #c8880a;
+  --warn-bg: rgba(200,136,10,0.14);
+  --info: #5a8fd4;
+  --info-bg: rgba(90,143,212,0.13);
+  --green: #3db870;
+  --green-bg: rgba(61,184,112,0.13);
+  --radius: 12px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --display: 'Bebas Neue', sans-serif;
+  --body: 'Inter', -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100%;
+  background: var(--pitch);
+  color: var(--bone);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  overscroll-behavior: none;
+}
+
+/* ── HEADER ── */
+.hdr {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--pitch);
+  border-bottom: 0.5px solid var(--rim);
+  padding: calc(var(--safe-top) + 14px) 20px 14px;
+}
+.hdr-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hdr-left { display: flex; align-items: center; gap: 10px; }
+.hdr-flame {
+  font-size: 26px; line-height: 1;
+  animation: pulse 3s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.hdr-title {
+  font-family: var(--display);
+  font-size: 28px;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--bone);
+}
+.hdr-title em { color: var(--ember); font-style: normal; }
+.hdr-sub { font-size: 13px; color: var(--ash); margin-top: 2px; letter-spacing: 0.02em; }
+.add-btn {
+  flex-shrink: 0;
+  background: var(--ember); color: white; border: none;
+  padding: 10px 18px; border-radius: 22px;
+  font-family: var(--body); font-size: 15px; font-weight: 600;
+  cursor: pointer; letter-spacing: 0.01em;
+  transition: opacity 0.15s;
+}
+.add-btn:active { opacity: 0.8; }
+
+/* ── TABS ── */
+.tabs {
+  display: flex; gap: 6px;
+  padding: 12px 20px;
+  overflow-x: auto; scrollbar-width: none;
+  border-bottom: 0.5px solid var(--rim);
+  background: var(--pitch);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0;
+  padding: 0 0 10px;
+  font-family: var(--display);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: var(--ash2);
+  background: none; border: none; cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+  margin-right: 18px;
+}
+.tab::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: var(--ember);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+.tab.active { color: var(--bone); }
+.tab.active::after { transform: scaleX(1); }
+
+/* ── DAY ── */
+.day { display: none; padding-bottom: calc(100px + var(--safe-bottom)); }
+.day.active { display: block; }
+
+/* ── DAY HERO ── */
+.day-hero {
+  padding: 20px 20px 0;
+  border-bottom: 0.5px solid var(--rim);
+  padding-bottom: 18px;
+}
+.day-eyebrow {
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--ember);
+  margin-bottom: 4px;
+}
+.day-name {
+  font-family: var(--display);
+  font-size: 48px;
+  letter-spacing: 0.03em;
+  line-height: 0.95;
+  color: var(--bone);
+  margin-bottom: 8px;
+}
+.day-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.day-pill {
+  font-size: 12px; font-weight: 500;
+  color: var(--ash);
+  background: var(--void);
+  border: 0.5px solid var(--rim2);
+  border-radius: 20px;
+  padding: 3px 10px;
+  letter-spacing: 0.01em;
+}
+
+/* ── WEATHER BAR ── */
+.weather {
+  display: flex; align-items: center; gap: 0;
+  margin: 14px 20px;
+  background: var(--void);
+  border: 0.5px solid var(--rim2);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.weather-temp-block {
+  padding: 14px 18px;
+  border-right: 0.5px solid var(--rim2);
+  flex-shrink: 0;
+}
+.weather-temp {
+  font-family: var(--display);
+  font-size: 42px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--bone);
+}
+.weather-feels { font-size: 12px; color: var(--ash); margin-top: 3px; }
+.weather-detail {
+  padding: 10px 16px;
+  flex: 1;
+  font-size: 14px;
+  color: var(--ash);
+  line-height: 1.7;
+}
+.weather-sun { font-size: 13px; color: var(--ash2); margin-top: 2px; }
+
+/* ── ALERTS ── */
+.alert {
+  display: flex; gap: 10px; align-items: flex-start;
+  margin: 0 20px 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius);
+  font-size: 14px; line-height: 1.5; font-weight: 500;
+}
+.alert.warn { background: var(--warn-bg); color: var(--warn); border-left: 2px solid var(--warn); border-radius: 0 var(--radius) var(--radius) 0; }
+.alert.info { background: var(--info-bg); color: var(--info); border-left: 2px solid var(--info); border-radius: 0 var(--radius) var(--radius) 0; }
+
+/* ── MAPS LINK ── */
+.maps-row { padding: 4px 20px 14px; }
+.maps-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 500; color: var(--info); text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+/* ── TIMELINE EVENTS ── */
+.events {
+  position: relative;
+  padding: 6px 20px 0 20px;
+}
+.events::before {
+  content: '';
+  position: absolute;
+  left: 40px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--ember-line) 8%, var(--ember-line) 92%, transparent);
+}
+
+.event {
+  display: flex; gap: 0;
+  padding: 16px 0;
+  position: relative;
+}
+.event:last-child { padding-bottom: 32px; }
+
+/* Timeline dot */
+.event::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 22px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--ash2);
+  border: 1.5px solid var(--pitch);
+  z-index: 1;
+  transition: background 0.2s;
+}
+.event:hover::before { background: var(--ember); }
+
+.event-time {
+  font-family: var(--display);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: var(--ash);
+  min-width: 60px;
+  padding-top: 2px;
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: 18px;
+  line-height: 1.3;
+}
+
+.event-body { flex: 1; min-width: 0; padding-right: 32px; }
+
+.event-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--bone);
+  line-height: 1.3;
+  display: flex; align-items: flex-start; gap: 5px; flex-wrap: wrap;
+}
+.event-name a { color: inherit; text-decoration: none; }
+.event-name a:active { color: var(--ember); }
+.ext { font-size: 13px; color: var(--ash2); flex-shrink: 0; margin-top: 3px; }
+
+.event-desc {
+  font-size: 15px; color: var(--ash);
+  margin-top: 5px; line-height: 1.6;
+}
+
+.event-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 9px; }
+.tag {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 20px;
+}
+.t-art     { background: rgba(160,100,220,0.15); color: #b080e0; border: 0.5px solid rgba(160,100,220,0.3); }
+.t-food    { background: rgba(220,120,30,0.15);  color: #e07830; border: 0.5px solid rgba(220,120,30,0.3); }
+.t-travel  { background: rgba(60,120,220,0.15);  color: #6090e0; border: 0.5px solid rgba(60,120,220,0.3); }
+.t-music   { background: rgba(220,50,120,0.15);  color: #e060a0; border: 0.5px solid rgba(220,50,120,0.3); }
+.t-confirmed { background: var(--green-bg); color: var(--green); border: 0.5px solid rgba(61,184,112,0.3); }
+.t-free    { background: var(--green-bg); color: var(--green); border: 0.5px solid rgba(61,184,112,0.3); }
+.t-ticket  { background: var(--warn-bg); color: var(--warn); border: 0.5px solid rgba(200,136,10,0.3); }
+.t-vinyl   { background: rgba(220,50,50,0.15);   color: #e07070; border: 0.5px solid rgba(220,50,50,0.3); }
+.t-market  { background: rgba(50,180,80,0.15);   color: #50c060; border: 0.5px solid rgba(50,180,80,0.3); }
+.t-vintage { background: rgba(180,120,220,0.15); color: #c090e0; border: 0.5px solid rgba(180,120,220,0.3); }
+.t-nature  { background: rgba(30,160,100,0.15);  color: #40c080; border: 0.5px solid rgba(30,160,100,0.3); }
+
+.event-note {
+  display: flex; gap: 7px; align-items: flex-start;
+  font-size: 13px; color: var(--ash2);
+  margin-top: 7px; line-height: 1.5;
+}
+.event-info {
+  display: flex; gap: 7px; align-items: flex-start;
+  font-size: 13px; color: var(--info);
+  margin-top: 7px; line-height: 1.5;
+  background: var(--info-bg);
+  padding: 8px 11px; border-radius: 8px;
+}
+.event-warn {
+  display: flex; gap: 7px; align-items: flex-start;
+  font-size: 13px; color: var(--warn);
+  margin-top: 7px; line-height: 1.5;
+  background: var(--warn-bg);
+  padding: 8px 11px; border-radius: 8px;
+}
+
+.del-btn {
+  position: absolute; right: 0; top: 16px;
+  background: none; border: none;
+  color: var(--ash2); font-size: 20px;
+  cursor: pointer; padding: 4px 6px; line-height: 1;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.event:hover .del-btn { opacity: 1; }
+.del-btn:active { color: var(--ember); opacity: 1; }
+
+/* Always show delete on touch devices */
+@media (hover: none) {
+  .del-btn { opacity: 0.4; }
+}
+
+/* ── FLIGHT CARD ── */
+.flight {
+  display: flex; align-items: center; gap: 14px;
+  margin: 8px 20px 0;
+  padding: 16px 18px;
+  background: var(--void);
+  border: 0.5px solid var(--rim2);
+  border-radius: var(--radius);
+}
+.flight-icon { font-size: 26px; }
+.flight-name {
+  font-family: var(--display);
+  font-size: 22px; letter-spacing: 0.04em;
+  color: var(--bone);
+}
+.flight-detail { font-size: 14px; color: var(--ash); margin-top: 2px; }
+
+/* ── INSTALL BAR ── */
+.install-bar {
+  display: none;
+  margin: 12px 20px;
+  padding: 13px 16px;
+  background: var(--void);
+  border: 0.5px solid var(--ember-line);
+  border-radius: var(--radius);
+  font-size: 14px; color: var(--ash); line-height: 1.5;
+}
+.install-bar.show { display: block; }
+.install-bar b { color: var(--bone); }
+.install-close { float: right; background: none; border: none; color: var(--ash2); font-size: 18px; cursor: pointer; }
+
+/* ── FAB ── */
+.fab {
+  position: fixed;
+  bottom: calc(24px + var(--safe-bottom)); right: 20px;
+  z-index: 150;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--ember); border: none; color: white;
+  font-size: 28px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 0 rgba(232,50,10,0.5);
+  animation: fab-pulse 2.5s ease-in-out infinite;
+}
+@keyframes fab-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232,50,10,0.4); }
+  60% { box-shadow: 0 0 0 10px rgba(232,50,10,0); }
+}
+.fab:active { transform: scale(0.94); }
+
+/* ── EDIT PANEL ── */
+.edit-overlay {
+  display: none; position: fixed; inset: 0; z-index: 199;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(4px);
+}
+.edit-overlay.open { display: block; }
+.edit-panel {
+  display: none; position: fixed;
+  bottom: 0; left: 0; right: 0; z-index: 200;
+  background: var(--void);
+  border-top: 0.5px solid var(--rim2);
+  border-radius: 20px 20px 0 0;
+  padding: 16px 20px calc(20px + var(--safe-bottom));
+  max-height: 85vh; overflow-y: auto;
+}
+.edit-panel.open { display: block; }
+.edit-handle { width: 36px; height: 4px; background: var(--ash2); border-radius: 2px; margin: 0 auto 20px; }
+.edit-label {
+  font-family: var(--display);
+  font-size: 24px; letter-spacing: 0.04em;
+  color: var(--bone); margin-bottom: 16px;
+}
+.edit-days { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.edit-day {
+  padding: 7px 16px; border-radius: 20px;
+  font-family: var(--display); font-size: 17px; letter-spacing: 0.04em;
+  border: 0.5px solid var(--rim2); background: transparent; color: var(--ash);
+  cursor: pointer; transition: all 0.15s;
+}
+.edit-day.sel { background: var(--ember); color: white; border-color: var(--ember); }
+.field-label {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ash); margin: 14px 0 6px;
+}
+.field-row { display: flex; gap: 10px; }
+.edit-field {
+  width: 100%;
+  background: var(--surface);
+  border: 0.5px solid var(--rim2);
+  border-radius: var(--radius);
+  color: var(--bone);
+  font-family: var(--body); font-size: 16px;
+  padding: 12px 14px; line-height: 1.5;
+}
+.edit-field:focus { outline: none; border-color: var(--ember); }
+.edit-field::placeholder { color: var(--ash2); }
+textarea.edit-field { resize: none; }
+select.edit-field { appearance: none; -webkit-appearance: none; }
+.edit-input {
+  width: 100%;
+  background: var(--surface);
+  border: 0.5px solid var(--rim2);
+  border-radius: var(--radius);
+  color: var(--bone);
+  font-family: var(--body); font-size: 16px;
+  padding: 13px 15px; resize: none; line-height: 1.6;
+  min-height: 100px;
+}
+.edit-input:focus { outline: none; border-color: var(--ember); }
+.edit-input::placeholder { color: var(--ash2); }
+.edit-actions { display: flex; gap: 10px; margin-top: 12px; }
+.btn-add {
+  flex: 1; background: var(--ember); color: white; border: none;
+  border-radius: var(--radius); padding: 14px;
+  font-family: var(--body); font-size: 16px; font-weight: 600;
+  cursor: pointer; letter-spacing: 0.01em;
+}
+.btn-add:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-cancel {
+  background: var(--surface); color: var(--ash);
+  border: 0.5px solid var(--rim2);
+  border-radius: var(--radius); padding: 14px 18px;
+  font-family: var(--body); font-size: 16px;
+  cursor: pointer;
+}
+.ai-resp {
+  display: none; margin-top: 12px; padding: 12px 14px;
+  background: var(--surface); border-radius: var(--radius);
+  font-size: 15px; color: var(--ash); line-height: 1.6;
+}
+.ai-resp.show { display: block; }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-left">
+      <div class="hdr-flame">🔥</div>
+      <div>
+        <div class="hdr-title">DARK <em>MOFO</em></div>
+        <div class="hdr-sub">Hobart · June 2026</div>
+      </div>
+    </div>
+    <button class="add-btn" onclick="openEdit()">+ Add</button>
+  </div>
+</div>
+
+<div class="install-bar" id="installBar">
+  <button class="install-close" onclick="this.parentElement.classList.remove('show')">✕</button>
+  <b>Add to home screen</b><br>
+  Safari → Share → "Add to Home Screen"
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showDay(0)">FRI 19</button>
+  <button class="tab" onclick="showDay(1)">SAT 20</button>
+  <button class="tab" onclick="showDay(2)">SUN 21</button>
+  <button class="tab" onclick="showDay(3)">MON 22</button>
+</div>
+
+<!-- ═══ FRI 19 ═══ -->
+<div class="day active" id="day-0">
+  <div class="day-hero">
+    <div class="day-eyebrow">FRIDAY · 19 JUNE</div>
+    <div class="day-name">ARRIVAL</div>
+    <div class="day-pills">
+      <span class="day-pill">Battery Point</span>
+      <span class="day-pill">Salamanca Arts</span>
+      <span class="day-pill">Dark Park</span>
+      <span class="day-pill">Winter Feast</span>
+    </div>
+  </div>
+  <div class="weather">
+    <div class="weather-temp-block">
+      <div class="weather-temp">13°</div>
+      <div class="weather-feels">feels 13°</div>
+    </div>
+    <div class="weather-detail">
+      Overcast · NW 6 km/h · 93% humidity
+      <div class="weather-sun">↑ 7:40 am &nbsp;&nbsp; ↓ 4:42 pm</div>
+    </div>
+  </div>
+  <div class="alert warn">⚠ Cold once the sun drops — bring layers and a warm coat for night events.</div>
+  <div class="maps-row"><a class="maps-link" href="https://maps.apple.com/?q=Hobart+waterfront+Salamanca+Battery+Point+Tasmania" target="_blank">↗ Open all day's locations in Maps</a></div>
+  <div class="events" id="events-0">
+
+    <div class="event" data-id="f1">
+      <div class="event-time">12:30</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Hobart+Airport+Tasmania" target="_blank">🚗 Hobart Airport — hire car <span class="ext">↗</span></a></div>
+        <div class="event-desc">Drive straight to Battery Point, 15 min away.</div>
+        <div class="event-tags"><span class="tag t-travel">travel</span></div>
+      </div>
+      <button class="del-btn" onclick="del('f1')">×</button>
+    </div>
+
+    <div class="event" data-id="f2">
+      <div class="event-time">1:00</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Jackman+McRoss+57+Hampden+Rd+Battery+Point+TAS" target="_blank">🥧 Jackman &amp; McRoss <span class="ext">↗</span></a></div>
+        <div class="event-desc">The scallop pie: 5–6 juicy scallops, creamy curry sauce, flaky pastry, housemade ketchup. Open Mon–Fri until 6pm.</div>
+        <div class="event-tags"><span class="tag t-food">food</span></div>
+        <div class="event-note">🅿 Street parking on Hampden Rd directly in front.</div>
+      </div>
+      <button class="del-btn" onclick="del('f2')">×</button>
+    </div>
+
+    <div class="event" data-id="f3">
+      <div class="event-time">2:00</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Salamanca+Arts+Centre+77+Salamanca+Place+Hobart" target="_blank">🏛 Salamanca Arts Centre <span class="ext">↗</span></a></div>
+        <div class="event-desc">Historic sandstone warehouses with galleries, artist studios, and independent shops. SOCIAL exhibition (11–21 Jun) running across gallery spaces.</div>
+        <div class="event-tags"><span class="tag t-art">art</span><span class="tag t-free">free</span></div>
+        <div class="event-note">🅿 Paid meter on Salamanca Place ($5/hr). Or leave car on Hampden Rd and walk down.</div>
+        <div class="event-note">⚠ Check sac.org.au — each gallery sets its own hours.</div>
+      </div>
+      <button class="del-btn" onclick="del('f3')">×</button>
+    </div>
+
+    <div class="event" data-id="f4">
+      <div class="event-time">3:30</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Lenah+Valley+Tasmania" target="_blank">🏠 Check in — Lenah Valley Airbnb <span class="ext">↗</span></a></div>
+        <div class="event-desc">Drop bags, rug up. 10 min from the CBD.</div>
+        <div class="event-tags"><span class="tag t-travel">travel</span></div>
+      </div>
+      <button class="del-btn" onclick="del('f4')">×</button>
+    </div>
+
+    <div class="event" data-id="f5">
+      <div class="event-time">4:00</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Dark+Park+Princes+Wharf+Hobart" target="_blank">✦ Dark Park <span class="ext">↗</span></a></div>
+        <div class="event-desc">Free large-scale installations on the waterfront. 4–10pm Thu–Sun. Spirit of Tasmania V moored as a venue — first time in the festival.</div>
+        <div class="event-tags"><span class="tag t-art">art</span><span class="tag t-free">free</span></div>
+        <div class="event-note">🅿 Free festival parking at Regatta Grounds off McVilly Drive (15 min walk). Dunn Place 24hr. Roads near PW1 partially closed.</div>
+      </div>
+      <button class="del-btn" onclick="del('f5')">×</button>
+    </div>
+
+    <div class="event" data-id="f6">
+      <div class="event-time">6:00</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Princes+Wharf+1+Hobart" target="_blank">🔥 Winter Feast <span class="ext">↗</span></a></div>
+        <div class="event-desc">Fire-lit long-table feast with 75+ Tasmanian stallholders, live music, and performance. Ticketed entry until 9pm — book ahead on darkmofo.net.au.</div>
+        <div class="event-tags"><span class="tag t-food">food</span><span class="tag t-ticket">ticketed until 9pm</span></div>
+        <div class="event-info">⏰ Leave by 7:15pm to get a table at Pablos for the 8pm jazz.</div>
+      </div>
+      <button class="del-btn" onclick="del('f6')">×</button>
+    </div>
+
+    <div class="event" data-id="f7">
+      <div class="event-time">7:30</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Pablos+Cocktails+and+Dreams+Hobart" target="_blank">🎷 Pablos Cocktails and Dreams <span class="ext">↗</span></a></div>
+        <div class="event-desc">Hobart's jazz bar — live jazz and fusion from 8pm Fri &amp; Sat. Arrive by 7:30 for a table. Open until 1am.</div>
+        <div class="event-tags"><span class="tag t-music">music</span></div>
+        <div class="event-note">🅿 Stay on foot from the waterfront. Salamanca Square carpark open until midnight.</div>
+      </div>
+      <button class="del-btn" onclick="del('f7')">×</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ SAT 20 ═══ -->
+<div class="day" id="day-1">
+  <div class="day-hero">
+    <div class="day-eyebrow">SATURDAY · 20 JUNE</div>
+    <div class="day-name">MARKET DAY</div>
+    <div class="day-pills">
+      <span class="day-pill">Salamanca Market</span>
+      <span class="day-pill">Vinyl</span>
+      <span class="day-pill">Vintage</span>
+      <span class="day-pill">Kunanyi</span>
+      <span class="day-pill">Mures</span>
+      <span class="day-pill">Sonny</span>
+    </div>
+  </div>
+  <div class="weather">
+    <div class="weather-temp-block">
+      <div class="weather-temp">13°</div>
+      <div class="weather-feels">feels 13°</div>
+    </div>
+    <div class="weather-detail">
+      Overcast · NW 6 km/h · 93% humidity
+      <div class="weather-sun">↑ 7:40 am &nbsp;&nbsp; ↓ 4:42 pm</div>
+    </div>
+  </div>
+  <div class="alert warn">⚠ Cold once the sun drops — bring layers and a warm coat for night events.</div>
+  <div class="maps-row"><a class="maps-link" href="https://maps.apple.com/?q=Salamanca+Market+Hobart+Tasmania" target="_blank">↗ Open all day's locations in Maps</a></div>
+  <div class="events" id="events-1">
+
+    <div class="event" data-id="s1">
+      <div class="event-time">8:30</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Salamanca+Market+Salamanca+Place+Hobart" target="_blank">🛒 Salamanca Market <span class="ext">↗</span></a></div>
+        <div class="event-desc">300+ stalls. Gravestone Records (Site 253) and Aeroplane Records both stall here. Graze for lunch — cinnamon doughnuts, seafood paella, local cheeses. Market runs 8:30am–3pm.</div>
+        <div class="event-tags"><span class="tag t-market">market</span><span class="tag t-vinyl">vinyl</span><span class="tag t-free">free entry</span></div>
+        <div class="event-note">🅿 Montpelier Retreat carpark (3-min walk, 8:30am–5pm) fills fast after 9am. Parliament Building carpark on Murray St also works.</div>
+      </div>
+      <button class="del-btn" onclick="del('s1')">×</button>
+    </div>
+
+    <div class="event" data-id="s2">
+      <div class="event-time">10:30</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Tommy+Gun+Records+Elizabeth+St+Hobart" target="_blank">🎵 Tommy Gun Records <span class="ext">↗</span></a></div>
+        <div class="event-desc">Hobart's beloved brick-and-mortar record shop. Wide selection, knowledgeable staff, back room of CDs. Open until 4pm Saturdays.</div>
+        <div class="event-tags"><span class="tag t-vinyl">vinyl</span></div>
+        <div class="event-note">🅿 Argyle St and Centrepoint carparks nearby.</div>
+      </div>
+      <button class="del-btn" onclick="del('s2')">×</button>
+    </div>
+
+    <div class="event" data-id="s3">
+      <div class="event-time">11:30</div>
+      <div class="event-body">
+        <div class="event-name">🧥 The Finders + Rollin' Preowned</div>
+        <div class="event-desc">The Finders (140 Harrington St): multi-seller vintage from the 1920s to today, all sizes. Rollin' (100 Campbell St): Y2K, 90s denim, vintage tees.</div>
+        <div class="event-tags"><span class="tag t-vintage">vintage</span></div>
+        <div class="event-note">🅿 Street parking on Campbell and Harrington Sts is fine Saturday morning.</div>
+      </div>
+      <button class="del-btn" onclick="del('s3')">×</button>
+    </div>
+
+    <div class="event" data-id="s4">
+      <div class="event-time">2:30</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=kunanyi+Mount+Wellington+Hobart" target="_blank">🏔 Kunanyi / Mount Wellington <span class="ext">↗</span></a></div>
+        <div class="event-desc">30-min drive, 1,271m summit. Real chance of snow in June. Organ Pipes and Zig Zag Track if conditions allow. Dress in serious layers.</div>
+        <div class="event-tags"><span class="tag t-nature">nature</span></div>
+        <div class="event-note">🅿 Free summit carpark (~80 spaces). Access via Huon Rd → Fern Tree → Pillinger Drive → Pinnacle Rd. Fill up with fuel first.</div>
+        <div class="event-warn">⚠ Check TasALERT for road status before heading up.</div>
+      </div>
+      <button class="del-btn" onclick="del('s4')">×</button>
+    </div>
+
+    <div class="event" data-id="s5">
+      <div class="event-time">6:00</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Mures+Lower+Deck+Victoria+Dock+Hobart" target="_blank">🦞 Mures Lower Deck <span class="ext">↗</span></a></div>
+        <div class="event-desc">Third-generation Tasmanian family seafood on the working fishing dock. Winter special: seafood chowder in a freshly baked cob loaf. Dark Mofo Smoke &amp; Flame / Sea &amp; Shore menus. Open until 9pm.</div>
+        <div class="event-tags"><span class="tag t-food">food</span></div>
+        <div class="event-note">🅿 Dunn Place 24hr carpark very close. Salamanca Square carpark a short walk.</div>
+      </div>
+      <button class="del-btn" onclick="del('s5')">×</button>
+    </div>
+
+    <div class="event" data-id="s6">
+      <div class="event-time">9:00</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Sonny+120a+Elizabeth+St+Hobart" target="_blank">🦪 Sonny, Elizabeth St <span class="ext">↗</span></a></div>
+        <div class="event-desc">Walk-ins only, 20 seats. Oysters, pasta, cheese, chalkboard wine list, vinyl on Pitt &amp; Giblin speakers. Kitchen closes 9:30pm — arrive as early as you can.</div>
+        <div class="event-tags"><span class="tag t-food">food</span></div>
+        <div class="event-note">🅿 Already parked from dinner — stay on foot.</div>
+      </div>
+      <button class="del-btn" onclick="del('s6')">×</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ SUN 21 ═══ -->
+<div class="day" id="day-2">
+  <div class="day-hero">
+    <div class="day-eyebrow">SUNDAY · 21 JUNE · WINTER SOLSTICE</div>
+    <div class="day-name">SOLSTICE</div>
+    <div class="day-pills">
+      <span class="day-pill">Pigeon Whole</span>
+      <span class="day-pill">Farm Gate</span>
+      <span class="day-pill">Art Crawl</span>
+      <span class="day-pill">Ogoh-Ogoh</span>
+      <span class="day-pill">Winter Feast free</span>
+    </div>
+  </div>
+  <div class="weather">
+    <div class="weather-temp-block">
+      <div class="weather-temp">13°</div>
+      <div class="weather-feels">feels 13°</div>
+    </div>
+    <div class="weather-detail">
+      Overcast · NW 6 km/h · 93% humidity
+      <div class="weather-sun">↑ 7:40 am &nbsp;&nbsp; ↓ 4:42 pm</div>
+    </div>
+  </div>
+  <div class="alert warn">⚠ Cold once the sun drops — bring layers and a warm coat for night events.</div>
+  <div class="maps-row"><a class="maps-link" href="https://maps.apple.com/?q=Hobart+CBD+waterfront+Tasmania" target="_blank">↗ Open all day's locations in Maps</a></div>
+  <div class="events" id="events-2">
+
+    <div class="event" data-id="su1">
+      <div class="event-time">7:30</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Pigeon+Whole+Bakers+32+Argyle+St+Hobart" target="_blank">🥐 Pigeon Whole Bakers <span class="ext">↗</span></a></div>
+        <div class="event-desc">Hobart's beloved sourdough bakery — almond croissants, morning buns, exceptional pastries. Mostly takeaway. Open until 1pm on Sundays — go early.</div>
+        <div class="event-tags"><span class="tag t-food">food</span></div>
+        <div class="event-note">🅿 Free street parking on Sunday mornings in the CBD is usually easy. Argyle St carpark right there.</div>
+      </div>
+      <button class="del-btn" onclick="del('su1')">×</button>
+    </div>
+
+    <div class="event" data-id="su2">
+      <div class="event-time">10:00</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Farm+Gate+Market+Bathurst+St+Hobart" target="_blank">🌿 Farm Gate Market <span class="ext">↗</span></a></div>
+        <div class="event-desc">Hobart's Sunday farmers' market — local produce, cheeses, pastries. Quieter and more local than Salamanca. Around the corner from Pigeon Whole.</div>
+        <div class="event-tags"><span class="tag t-market">market</span><span class="tag t-free">free</span></div>
+        <div class="event-note">🅿 Park once for both stops — same area, easy walk between them.</div>
+      </div>
+      <button class="del-btn" onclick="del('su2')">×</button>
+    </div>
+
+    <div class="event" data-id="su3">
+      <div class="event-time">11:30</div>
+      <div class="event-body">
+        <div class="event-name">🗺 Art Crawl — satellite venues</div>
+        <div class="event-desc">Works across an old piano showroom, a deconsecrated church, warehouses, and Spirit of Tasmania V. Mostly free. Collect a map from the info booth outside MAC02 on Hunter St.</div>
+        <div class="event-tags"><span class="tag t-art">art</span><span class="tag t-free">mostly free</span></div>
+        <div class="event-note">🅿 Park at Dunn Place (24hr) or Salamanca Square and move on foot — all venues walkable.</div>
+      </div>
+      <button class="del-btn" onclick="del('su3')">×</button>
+    </div>
+
+    <div class="event" data-id="su4">
+      <div class="event-time">4:00</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Dark+Park+Macquarie+Point+Hobart" target="_blank">✦ Dark Park — final session <span class="ext">↗</span></a></div>
+        <div class="event-desc">4–10pm. Solstice night — the most charged atmosphere of the entire festival.</div>
+        <div class="event-tags"><span class="tag t-art">art</span><span class="tag t-free">free</span></div>
+        <div class="event-note">🅿 Regatta Grounds free festival parking off McVilly Drive. Dunn Place 24hr.</div>
+      </div>
+      <button class="del-btn" onclick="del('su4')">×</button>
+    </div>
+
+    <div class="event" data-id="su5">
+      <div class="event-time">7:30</div>
+      <div class="event-body">
+        <div class="event-name">🔥 Ogoh-Ogoh procession &amp; burning</div>
+        <div class="event-desc">Free, no ticket. Giant Pedra Branca Skink effigy parade through the city streets ending in a fire ritual. One of the most visually striking events of the festival — don't miss it.</div>
+        <div class="event-tags"><span class="tag t-art">art</span><span class="tag t-free">free</span></div>
+      </div>
+      <button class="del-btn" onclick="del('su5')">×</button>
+    </div>
+
+    <div class="event" data-id="su6">
+      <div class="event-time">9:00</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Princes+Wharf+1+Hobart" target="_blank">🍷 Winter Feast — free entry <span class="ext">↗</span></a></div>
+        <div class="event-desc">Free entry from 9pm on Sunday night. Walk straight in from the procession. Closes around 10pm.</div>
+        <div class="event-tags"><span class="tag t-food">food</span><span class="tag t-free">free after 9pm</span></div>
+      </div>
+      <button class="del-btn" onclick="del('su6')">×</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ MON 22 ═══ -->
+<div class="day" id="day-3">
+  <div class="day-hero">
+    <div class="day-eyebrow">MONDAY · 22 JUNE</div>
+    <div class="day-name">MONA DAY</div>
+    <div class="day-pills">
+      <span class="day-pill">Bear With Me</span>
+      <span class="day-pill">MONA Ferry</span>
+      <span class="day-pill">Event Horizon</span>
+      <span class="day-pill">Flight home</span>
+    </div>
+  </div>
+  <div class="weather">
+    <div class="weather-temp-block">
+      <div class="weather-temp">13°</div>
+      <div class="weather-feels">feels 13°</div>
+    </div>
+    <div class="weather-detail">
+      Overcast · NW 6 km/h · 93% humidity
+      <div class="weather-sun">↑ 7:40 am &nbsp;&nbsp; ↓ 4:42 pm</div>
+    </div>
+  </div>
+  <div class="alert warn">⚠ Ferry returns ~5pm · VA1007 departs 9:20pm · Aim to reach airport by 7:30pm.</div>
+  <div class="maps-row"><a class="maps-link" href="https://maps.apple.com/?q=MONA+Hobart+ferry+Franklin+Wharf" target="_blank">↗ Open all day's locations in Maps</a></div>
+
+  <div class="events" id="events-3">
+
+    <div class="event" data-id="m1">
+      <div class="event-time">Morning</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Bear+With+Me+North+Hobart" target="_blank">☕ Bear With Me, North Hobart <span class="ext">↗</span></a></div>
+        <div class="event-desc">Lenah Valley is next door to North Hobart. Check out of the Airbnb first, then swing in for breakfast before heading to the ferry.</div>
+        <div class="event-tags"><span class="tag t-food">food</span></div>
+        <div class="event-note">🅿 Street parking on Elizabeth St or side streets nearby.</div>
+      </div>
+      <button class="del-btn" onclick="del('m1')">×</button>
+    </div>
+
+    <div class="event" data-id="m2">
+      <div class="event-time">Late am</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Franklin+Wharf+Hobart" target="_blank">🚗 Park at Franklin Wharf <span class="ext">↗</span></a></div>
+        <div class="event-desc">Drive to the waterfront and park for the full day before boarding the ferry.</div>
+        <div class="event-tags"><span class="tag t-travel">travel</span></div>
+        <div class="event-note">🅿 Salamanca Place off-street ($5/hr) or Dunn Place 24hr carpark.</div>
+      </div>
+      <button class="del-btn" onclick="del('m2')">×</button>
+    </div>
+
+    <div class="event" data-id="m3">
+      <div class="event-time">Late am</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=Franklin+Wharf+Hobart+ferry+terminal" target="_blank">⛴ MONA Ferry from Franklin Wharf <span class="ext">↗</span></a></div>
+        <div class="event-desc">25-min scenic ride up the Derwent River. Sit on the river side for city views. Posh Pit has complimentary sparkling wine.</div>
+        <div class="event-tags"><span class="tag t-travel">travel</span><span class="tag t-confirmed">✓ confirmed</span></div>
+      </div>
+      <button class="del-btn" onclick="del('m3')">×</button>
+    </div>
+
+    <div class="event" data-id="m4">
+      <div class="event-time">11:20</div>
+      <div class="event-body">
+        <div class="event-name">👁 Event Horizon — James Turrell</div>
+        <div class="event-desc">Ganzfeld room. White socks required. Depth perception dissolves entirely. May induce hallucinations.</div>
+        <div class="event-tags"><span class="tag t-art">art</span><span class="tag t-confirmed">✓ confirmed</span></div>
+      </div>
+      <button class="del-btn" onclick="del('m4')">×</button>
+    </div>
+
+    <div class="event" data-id="m5">
+      <div class="event-time">Midday –<br>4:30</div>
+      <div class="event-body">
+        <div class="event-name">🏛 MONA + Dark Mofo exhibitions</div>
+        <div class="event-desc">Hard Core, spectra, Sex + Death Day Club, Breathe, In Absence, Elektra, The Gesualdo Six. Allow minimum 3 hours. Lunch at the museum restaurant.</div>
+        <div class="event-tags"><span class="tag t-art">art</span><span class="tag t-confirmed">✓ confirmed</span></div>
+      </div>
+      <button class="del-btn" onclick="del('m5')">×</button>
+    </div>
+
+    <div class="event" data-id="m6">
+      <div class="event-time">4:30</div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://maps.apple.com/?q=MONA+ferry+terminal+Berriedale+Hobart" target="_blank">⛴ Ferry back — MONA to Hobart <span class="ext">↗</span></a></div>
+        <div class="event-desc">~25 min ferry back to Franklin Wharf, then 20-min drive to the airport.</div>
+        <div class="event-tags"><span class="tag t-travel">travel</span></div>
+        <div class="event-warn">⚠ Confirm last return ferry time before your visit — must leave MONA by 4:30pm.</div>
+      </div>
+      <button class="del-btn" onclick="del('m6')">×</button>
+    </div>
+
+  </div>
+
+  <div class="flight">
+    <div class="flight-icon">✈</div>
+    <div>
+      <div class="flight-name">HBA → BNE · VA1007</div>
+      <div class="flight-detail">Departs 9:20pm · Arrives 11:05pm · Virgin Australia</div>
+    </div>
+  </div>
+</div>
+
+<!-- FAB -->
+<button class="fab" onclick="openEdit()" aria-label="Add event">+</button>
+
+<!-- Edit overlay + panel -->
+<div class="edit-overlay" id="editOverlay" onclick="closeEdit()"></div>
+<div class="edit-panel" id="editPanel">
+  <div class="edit-handle"></div>
+  <div class="edit-label">Add something</div>
+  <div class="edit-days" id="editDays">
+    <button class="edit-day sel" onclick="selDay(0,this)">FRI 19</button>
+    <button class="edit-day" onclick="selDay(1,this)">SAT 20</button>
+    <button class="edit-day" onclick="selDay(2,this)">SUN 21</button>
+    <button class="edit-day" onclick="selDay(3,this)">MON 22</button>
+  </div>
+
+  <div class="field-label">What &amp; where</div>
+  <input class="edit-field" id="fName" type="text" placeholder="e.g. Dinner at Fico" maxlength="80">
+
+  <div class="field-row">
+    <div style="flex:1">
+      <div class="field-label">Time</div>
+      <input class="edit-field" id="fTime" type="text" placeholder="e.g. 7:30 pm or Morning" maxlength="20">
+    </div>
+    <div style="flex:1">
+      <div class="field-label">Category</div>
+      <select class="edit-field" id="fTag">
+        <option value="food">Food</option>
+        <option value="music">Music</option>
+        <option value="art">Art</option>
+        <option value="travel">Travel</option>
+        <option value="market">Market</option>
+        <option value="vinyl">Vinyl</option>
+        <option value="vintage">Vintage</option>
+        <option value="nature">Nature</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field-label">Notes (optional)</div>
+  <textarea class="edit-field" id="fDesc" placeholder="Any details worth remembering" rows="2"></textarea>
+
+  <div class="field-label">Maps link (optional)</div>
+  <input class="edit-field" id="fMaps" type="text" placeholder="e.g. Fico Hobart">
+
+  <div class="ai-resp" id="aiResp"></div>
+  <div class="edit-actions">
+    <button class="btn-cancel" onclick="closeEdit()">Cancel</button>
+    <button class="btn-add" id="addBtn" onclick="addEvent()">Add to itinerary</button>
+  </div>
+</div>
+
+<script>
+let curDay=0,editDay=0;
+let deleted=JSON.parse(localStorage.getItem('dm-del')||'[]');
+let added=JSON.parse(localStorage.getItem('dm-add')||'{}');
+
+function uid(){return 'u-'+Math.random().toString(36).substr(2,8);}
+
+function showDay(i){
+  document.querySelectorAll('.day').forEach(function(d,j){d.classList.toggle('active',j===i);});
+  document.querySelectorAll('.tab').forEach(function(t,j){t.classList.toggle('active',j===i);});
+  curDay=i;
+  window.scrollTo(0,0);
+}
+
+function openEdit(){
+  editDay=curDay;
+  document.querySelectorAll('.edit-day').forEach(function(b,i){b.classList.toggle('sel',i===editDay);});
+  document.getElementById('editPanel').classList.add('open');
+  document.getElementById('editOverlay').classList.add('open');
+  document.getElementById('fName').value='';
+  document.getElementById('fTime').value='';
+  document.getElementById('fDesc').value='';
+  document.getElementById('fMaps').value='';
+  document.getElementById('aiResp').className='ai-resp';
+  setTimeout(function(){document.getElementById('fName').focus();},300);
+}
+
+function closeEdit(){
+  document.getElementById('editPanel').classList.remove('open');
+  document.getElementById('editOverlay').classList.remove('open');
+}
+
+function selDay(i,btn){
+  editDay=i;
+  document.querySelectorAll('.edit-day').forEach(function(b){b.classList.remove('sel');});
+  btn.classList.add('sel');
+}
+
+function del(id){
+  var el=document.querySelector('[data-id="'+id+'"]');
+  if(el){el.style.opacity='0.3';el.style.pointerEvents='none';setTimeout(function(){el.remove();},300);}
+  if(!deleted.includes(id)){deleted.push(id);localStorage.setItem('dm-del',JSON.stringify(deleted));}
+}
+
+function buildHTML(ev,day){
+  var tags=(ev.tags||[]).map(function(t){return '<span class="tag t-'+t+'">'+t+'</span>';}).join('');
+  var mapUrl=(ev.mapsUrl&&ev.mapsUrl.startsWith('http'))?ev.mapsUrl:'';
+  var name=mapUrl
+    ?'<a href="'+mapUrl+'" target="_blank">'+(ev.emoji||'📍')+' '+ev.name+' <span class="ext">↗</span></a>'
+    :(ev.emoji||'📍')+' '+ev.name;
+  return '<div class="event" data-id="'+ev.id+'">'
+    +'<div class="event-time">'+(ev.time||'')+'</div>'
+    +'<div class="event-body">'
+    +'<div class="event-name">'+name+'</div>'
+    +(ev.desc?'<div class="event-desc">'+ev.desc+'</div>':'')
+    +(tags?'<div class="event-tags">'+tags+'</div>':'')
+    +(ev.note?'<div class="event-note">📌 '+ev.note+'</div>':'')
+    +'</div>'
+    +'<button class="del-btn" onclick="del(\''+ev.id+'\')">×</button>'
+    +'</div>';
+}
+
+var TAG_EMOJI={food:'🍽',music:'🎵',art:'🎨',travel:'🚗',market:'🛒',vinyl:'💿',vintage:'🧥',nature:'🏔'};
+
+function addEvent(){
+  var name=document.getElementById('fName').value.trim();
+  var time=document.getElementById('fTime').value.trim();
+  var tag=document.getElementById('fTag').value;
+  var desc=document.getElementById('fDesc').value.trim();
+  var mapsQuery=document.getElementById('fMaps').value.trim();
+  var resp=document.getElementById('aiResp');
+
+  if(!name){
+    resp.className='ai-resp show';
+    resp.innerHTML='<span style="color:var(--warn)">Give it a name first.</span>';
+    return;
+  }
+
+  var ev={
+    id: uid(),
+    name: name,
+    time: time,
+    emoji: TAG_EMOJI[tag]||'📍',
+    desc: desc,
+    tags: [tag],
+    mapsUrl: mapsQuery ? ('https://maps.apple.com/?q='+encodeURIComponent(mapsQuery+' Hobart')) : '',
+    note: ''
+  };
+
+  document.getElementById('events-'+editDay).insertAdjacentHTML('beforeend',buildHTML(ev,editDay));
+  if(!added[editDay])added[editDay]=[];
+  added[editDay].push(ev);
+  localStorage.setItem('dm-add',JSON.stringify(added));
+
+  resp.className='ai-resp show';
+  resp.innerHTML='<span style="color:var(--green)">✓ Added to '+['Friday','Saturday','Sunday','Monday'][editDay]+'.</span>';
+
+  document.getElementById('fName').value='';
+  document.getElementById('fTime').value='';
+  document.getElementById('fDesc').value='';
+  document.getElementById('fMaps').value='';
+
+  setTimeout(function(){
+    closeEdit();showDay(editDay);
+    var el=document.querySelector('[data-id="'+ev.id+'"]');
+    if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+  },900);
+}
+
+function init(){
+  deleted.forEach(function(id){
+    var el=document.querySelector('[data-id="'+id+'"]');
+    if(el)el.remove();
+  });
+  Object.keys(added).forEach(function(day){
+    (added[day]||[]).forEach(function(ev){
+      if(!document.querySelector('[data-id="'+ev.id+'"]')){
+        var c=document.getElementById('events-'+day);
+        if(c)c.insertAdjacentHTML('beforeend',buildHTML(ev,+day));
+      }
+    });
+  });
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(isIOS&&!window.navigator.standalone&&!localStorage.getItem('dm-installed')){
+    document.getElementById('installBar').classList.add('show');
+    localStorage.setItem('dm-installed','1');
+  }
+}
+
+init();
+</script>
+</body>
+</html>
